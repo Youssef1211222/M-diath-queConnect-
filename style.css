@@ -8,15 +8,21 @@
 body {
     font-family: Arial, sans-serif;
     background: #f3f5f1;
+    color: #333;
     min-height: 100vh;
+}
+
+body:has(.login-container) {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
 .login-container {
     background: white;
-    width: 380px;
+    width: 100%;
+    max-width: 400px;
     padding: 35px;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -67,3 +73,146 @@ body {
     margin-top: 15px;
     text-align: center;
 }
+
+body:has(table) {
+    padding: 45px 20px;
+}
+
+body:has(table) h1 {
+    text-align: center;
+    color: #344b36;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.logout-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 35px;
+    padding: 12px 25px;
+    background: #486b4d;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.logout-btn:hover {
+    background: #35543a;
+}
+
+body:has(table) h2 {
+    text-align: center;
+    color: #344b36;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+body:has(table) form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+body:has(table) form input {
+    width: 300px;
+    max-width: 65%;
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+body:has(table) form input:focus {
+    border-color: #638568;
+}
+
+body:has(table) form button {
+    padding: 11px 20px;
+    background: #486b4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+body:has(table) form button:hover {
+    background: #35543a;
+}
+
+table {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    background: #486b4d;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 15px;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e5e9e3;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f3f7f2;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td[colspan="3"] {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    body:has(table) {
+        padding: 30px 12px;
+    }
+
+    body:has(table) h1 {
+        font-size: 24px;
+    }
+
+    body:has(table) h2 {
+        font-size: 20px;
+    }
+
+    body:has(table) form input {
+        width: 100%;
+    }
+
+    body:has(table) form button {
+        padding: 10px 14px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+}
+
+

@@ -6,8 +6,65 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
 }
+
+require_once __DIR__ . "/database/ouvrages.php";
+
+    if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
+        $ouvrages = searchOuvrages($pdo, trim($_GET['search']));
+    } else {
+        $ouvrages = getAllOuvrages($pdo);
+    }
 ?>
 
-<h1>Bienvenue <?= htmlspecialchars($_SESSION['username']) ?></h1>
 
-<a href="logout.php">Logout</a>
+
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Médiathèque</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <h1>Bienvenue <?= htmlspecialchars($_SESSION['username']) ?></h1>
+
+    <a href="logout.php" class="logout-btn">Logout</a>
+
+    <h2>Catalogue des ouvrages</h2>
+
+    <form method="GET" action="index.php">
+    <input type="text" name="search" placeholder="Rechercher un ouvrage...">
+    <button type="submit">Rechercher</button>
+    </form>
+
+    <table>
+    <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Auteur</th>
+    </tr>
+
+    <?php foreach ($ouvrages as $ouvrage): ?>
+    <tr>
+        <td><?= htmlspecialchars($ouvrage['id']) ?></td>
+        <td><?= htmlspecialchars($ouvrage['titre']) ?></td>
+        <td><?= htmlspecialchars($ouvrage['auteur']) ?></td>
+    </tr>
+<?php endforeach; ?>
+
+<?php if (empty($ouvrages)): ?>
+    <tr>
+        <td colspan="3">Aucun ouvrage trouvé.</td>
+    </tr>
+<?php endif; ?>
+
+</table>
+
+</body>
+</html>
+
