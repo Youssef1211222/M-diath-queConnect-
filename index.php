@@ -19,8 +19,6 @@ require_once __DIR__ . "/database/ouvrages.php";
 
 
 
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,6 +34,11 @@ require_once __DIR__ . "/database/ouvrages.php";
     <a href="logout.php" class="logout-btn">Logout</a>
 
     <h2>Catalogue des ouvrages</h2>
+    
+
+    <a href="ajouter_ouvrage.php" class="add-book-btn">
+    + Ajouter un ouvrage
+    </a>
 
     <form method="GET" action="index.php">
     <input type="text" name="search" placeholder="Rechercher un ouvrage...">
@@ -47,6 +50,7 @@ require_once __DIR__ . "/database/ouvrages.php";
         <th>ID</th>
         <th>Titre</th>
         <th>Auteur</th>
+        <th>Action</th>
     </tr>
 
     <?php foreach ($ouvrages as $ouvrage): ?>

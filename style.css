@@ -216,3 +216,88 @@ td[colspan="3"] {
 }
 
 
+/* Ajouter un ouvrage */
+
+.ouvrage-form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ouvrage-form label {
+    color: #344b36;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.ouvrage-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.ouvrage-form input:focus {
+    border-color: #638568;
+}
+
+.ouvrage-form input[type="checkbox"] {
+    accent-color: #486b4d;
+    margin-right: 6px;
+}
+
+.ouvrage-form button {
+    margin-top: 20px;
+    padding: 13px;
+    background: #486b4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.ouvrage-form button:hover {
+    background: #35543a;
+}
+
+body:has(.ouvrage-form) > p {
+    text-align: center;
+    margin: 10px auto;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .ouvrage-form {
+        padding: 20px;
+    }
+}
+
+
+.add-book-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 25px;
+    padding: 12px 22px;
+    background: #486b4d;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.add-book-btn:hover {
+    background: #35543a;
+}

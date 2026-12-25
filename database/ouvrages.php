@@ -24,6 +24,4 @@ function searchOuvrages($pdo, $search) {
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    
-
 }
