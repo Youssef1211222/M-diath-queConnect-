@@ -9,18 +9,17 @@ if (!isset($_SESSION['user_id'])) {
 
 require_once __DIR__ . "/database/ouvrages.php";
 
-    if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
-        $ouvrages = searchOuvrages($pdo, trim($_GET['search']));
-    } else {
-        $ouvrages = getAllOuvrages($pdo);
-    }
+if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
+    $ouvrages = searchOuvrages($pdo, trim($_GET['search']));
+} else {
+    $ouvrages = getAllOuvrages($pdo);
+}
+
 ?>
-
-
-
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Médiathèque</title>
@@ -33,42 +32,57 @@ require_once __DIR__ . "/database/ouvrages.php";
 
     <a href="logout.php" class="logout-btn">Logout</a>
 
+    <?php if (isset($_GET['updated']) && $_GET['updated'] == 1): ?>
+        <p>Ouvrage modifié avec succès !</p>
+    <?php endif; ?>
+
     <h2>Catalogue des ouvrages</h2>
-    
 
     <a href="ajouter_ouvrage.php" class="add-book-btn">
-    + Ajouter un ouvrage
+        + Ajouter un ouvrage
     </a>
 
     <form method="GET" action="index.php">
-    <input type="text" name="search" placeholder="Rechercher un ouvrage...">
-    <button type="submit">Rechercher</button>
+        <input
+            type="text"
+            name="search"
+            placeholder="Rechercher un ouvrage..."
+            value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
+        >
+        <button type="submit">Rechercher</button>
     </form>
 
     <table>
-    <tr>
-        <th>ID</th>
-        <th>Titre</th>
-        <th>Auteur</th>
-        <th>Action</th>
-    </tr>
 
-    <?php foreach ($ouvrages as $ouvrage): ?>
-    <tr>
-        <td><?= htmlspecialchars($ouvrage['id']) ?></td>
-        <td><?= htmlspecialchars($ouvrage['titre']) ?></td>
-        <td><?= htmlspecialchars($ouvrage['auteur']) ?></td>
-    </tr>
-<?php endforeach; ?>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Action</th>
+        </tr>
 
-<?php if (empty($ouvrages)): ?>
-    <tr>
-        <td colspan="3">Aucun ouvrage trouvé.</td>
-    </tr>
-<?php endif; ?>
+        <?php foreach ($ouvrages as $ouvrage): ?>
 
-</table>
+            <tr>
+                <td><?= htmlspecialchars($ouvrage['id']) ?></td>
+                <td><?= htmlspecialchars($ouvrage['titre']) ?></td>
+                <td><?= htmlspecialchars($ouvrage['auteur']) ?></td>
+                <td>
+                    <a href="modifier_ouvrage.php?id=<?= $ouvrage['id'] ?>">
+                        Modifier
+                    </a>
+                </td>
+            </tr>
+
+        <?php endforeach; ?>
+
+        <?php if (empty($ouvrages)): ?>
+            <tr>
+                <td colspan="4">Aucun ouvrage trouvé.</td>
+            </tr>
+        <?php endif; ?>
+
+    </table>
 
 </body>
 </html>
-
