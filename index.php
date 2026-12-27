@@ -36,6 +36,16 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
         <p>Ouvrage modifié avec succès !</p>
     <?php endif; ?>
 
+    <?php if (isset($_GET['deleted']) && $_GET['deleted'] == 1): ?>
+    <p>Ouvrage supprimé avec succès !</p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['error']) && $_GET['error'] === 'has_prets'): ?>
+    <p class="error-message">
+        Impossible de supprimer cet ouvrage : il est associé à un prêt.
+    </p>
+    <?php endif; ?>
+
     <h2>Catalogue des ouvrages</h2>
 
     <a href="ajouter_ouvrage.php" class="add-book-btn">
@@ -70,6 +80,12 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
                 <td>
                    <a href="modifier_ouvrage.php?id=<?= $ouvrage['id'] ?>" class="edit-btn">
                         Modifier
+                    </a>
+
+                    <a href="supprimer_ouvrage.php?id=<?= $ouvrage['id'] ?>"
+                    class="delete-btn"
+                    onclick="return confirm('Voulez-vous vraiment supprimer cet ouvrage ?')">
+                        Supprimer
                     </a>
                 </td>
             </tr>
