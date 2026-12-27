@@ -177,46 +177,45 @@ tr:last-child td {
     border-bottom: none;
 }
 
-td[colspan="3"] {
+td[colspan="4"] {
     text-align: center;
     color: #777;
     padding: 25px;
 }
 
-@media (max-width: 600px) {
-    body:has(table) {
-        padding: 30px 12px;
-    }
-
-    body:has(table) h1 {
-        font-size: 24px;
-    }
-
-    body:has(table) h2 {
-        font-size: 20px;
-    }
-
-    body:has(table) form input {
-        width: 100%;
-    }
-
-    body:has(table) form button {
-        padding: 10px 14px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    th,
-    td {
-        padding: 10px 7px;
-        font-size: 12px;
-    }
+.edit-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #486b4d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s;
 }
 
+.edit-btn:hover {
+    background: #35543a;
+}
 
-/* Ajouter un ouvrage */
+.add-book-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 25px;
+    padding: 12px 22px;
+    background: #486b4d;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.add-book-btn:hover {
+    background: #35543a;
+}
 
 .ouvrage-form {
     width: 100%;
@@ -226,7 +225,6 @@ td[colspan="3"] {
     background: white;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -277,27 +275,131 @@ body:has(.ouvrage-form) > p {
     font-weight: bold;
 }
 
-@media (max-width: 600px) {
-    .ouvrage-form {
-        padding: 20px;
-    }
+body:has(.ouvrage-form) h1 {
+    text-align: center;
+    color: #344b36;
+    margin: 35px 0 25px;
 }
 
+.modifier-page {
+    background: #f3f5f1;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
 
-.add-book-btn {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 25px;
-    padding: 12px 22px;
-    background: #486b4d;
-    color: white;
-    text-decoration: none;
+.modifier-page h1 {
+    color: #344b36;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.modifier-page form {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modifier-page label {
+    color: #344b36;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.modifier-page input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ddcf;
     border-radius: 7px;
     font-size: 15px;
-    font-weight: bold;
+    outline: none;
+    background: #fafbf9;
+}
+
+.modifier-page input:focus {
+    border-color: #638568;
+    box-shadow: 0 0 0 3px rgba(99, 133, 104, 0.12);
+}
+
+.modifier-page button {
+    margin-top: 18px;
+    padding: 13px;
+    background: #486b4d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
     transition: background 0.3s;
 }
 
-.add-book-btn:hover {
+.modifier-page button:hover {
     background: #35543a;
+}
+
+.modifier-page form p {
+    color: #b54747;
+    background: #fff0f0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body:has(table) {
+        padding: 30px 12px;
+    }
+
+    body:has(table) h1 {
+        font-size: 24px;
+    }
+
+    body:has(table) h2 {
+        font-size: 20px;
+    }
+
+    body:has(table) form input {
+        width: 100%;
+    }
+
+    body:has(table) form button {
+        padding: 10px 14px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .ouvrage-form {
+        padding: 20px;
+    }
+
+    .modifier-page {
+        padding: 25px 15px;
+    }
+
+    .modifier-page form {
+        padding: 22px;
+    }
+
+    .modifier-page h1 {
+        font-size: 23px;
+    }
 }

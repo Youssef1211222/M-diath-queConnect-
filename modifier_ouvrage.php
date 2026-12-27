@@ -91,21 +91,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 ?>
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Modifier un ouvrage</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 
-<body>
+<body class="modifier-page">
 
     <h1>Modifier un ouvrage</h1>
-
-    <?php if (isset($_GET['updated'])): ?>
-        <p>Ouvrage modifié avec succès !</p>
-    <?php endif; ?>
 
     <form method="POST" action="">
 

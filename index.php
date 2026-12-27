@@ -23,7 +23,7 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
 <head>
     <meta charset="UTF-8">
     <title>Médiathèque</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 
 <body>
@@ -68,7 +68,7 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
                 <td><?= htmlspecialchars($ouvrage['titre']) ?></td>
                 <td><?= htmlspecialchars($ouvrage['auteur']) ?></td>
                 <td>
-                    <a href="modifier_ouvrage.php?id=<?= $ouvrage['id'] ?>">
+                   <a href="modifier_ouvrage.php?id=<?= $ouvrage['id'] ?>" class="edit-btn">
                         Modifier
                     </a>
                 </td>
